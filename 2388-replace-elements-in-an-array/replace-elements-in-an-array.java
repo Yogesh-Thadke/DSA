@@ -8,14 +8,12 @@ class Solution {
         }
 
         for(int i=0; i<operations.length; i++){
-            int num = operations[i][0];
-            int rep = operations[i][1];
 
-            int index = table.get(num);
-            nums[index] = rep;
+            int index = table.get(operations[i][0]);
+            nums[index] = operations[i][1];
 
-            table.remove(num);
-            table.put(rep, index);
+            table.remove(operations[i][0]);
+            table.put(operations[i][1], index);
         }
         return nums;
     }
