@@ -11,7 +11,6 @@ class Solution {
 
             int index = table.get(operations[i][0]);
             nums[index] = operations[i][1];
-
             table.remove(operations[i][0]);
             table.put(operations[i][1], index);
         }
