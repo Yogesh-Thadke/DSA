@@ -6,9 +6,9 @@ class Solution:
         while n > 0:
             rem = n%10
 
-            if ans > limit // 10 or (ans == limit // 10 and rem > limit % 10):
+            if ans > (limit - rem) // 10:
                 return 0
-                
+
             ans = ans * 10 + rem
             n = n//10
 
