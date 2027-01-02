@@ -1,21 +1,20 @@
 class Solution {
     public int secondHighest(String s) {
-        Set<Character> seen = new TreeSet<>();
-        StringBuilder result = new StringBuilder();
+        int first = -1;
+        int second = -1;
 
-        for(char c : s.toCharArray()){
+        for(int i=0; i<s.length(); i++){
+            char c = s.charAt(i);
             if(Character.isDigit(c)){
-                seen.add(c);
+                int num = c - '0';
+                if(num > first){
+                    second = first;
+                    first = num;
+                }else if(num > second && num < first){
+                    second = num;
+                }
             }
         }
-        
-        for(char c : seen){
-            result.append(c);
-        }
-        if(result.length() > 1){
-            return (result.charAt(result.length()-2)) - '0';
-        }
-
-        return -1;
+        return second;
     }
 }
